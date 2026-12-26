@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 3</title>
+    <link rel="icon" type="image/x-icon" href= "Logo_last.png" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <style>
+        body {
+            /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .main-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px auto;
+            /* max-width: 1000px; */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .activity-title {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .subject-badge {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+        
+        .question-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #4ecdc4;
+            transition: all 0.3s ease;
+        }
+        
+        .question-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .question-number {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+        
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .answer-btn {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(78, 205, 196, 0.3);
+        }
+        
+        .answer-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(78, 205, 196, 0.4);
+            background: linear-gradient(45deg, #44a08d, #4ecdc4);
+        }
+        
+        .hide-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ff5252);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+        
+        .hide-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+            background: linear-gradient(45deg, #ff5252, #ff6b6b);
+        }
+        
+        .answer-content {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border-left: 4px solid #4ecdc4;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .answer-title {
+            color: #2c3e50;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        
+        .state-section {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 3px solid #ff6b6b;
+        }
+        
+        .state-title {
+            color: #ff6b6b;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .examples {
+            background: rgba(78, 205, 196, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-style: italic;
+            color: #2c3e50;
+        }
+        
+        .instructions-section {
+            background: linear-gradient(135deg, #EEEEEE 0%, #E8E8E8 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .instructions-title {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .instructions-list {
+            font-size: 1.2rem;
+            color: #34495e;
+            line-height: 1.8;
+        }
+        
+        .instructions-list li {
+            margin-bottom: 12px;
+            padding-left: 10px;
+        }
+        
+        .instructions-list a {
+            color: #3498db;
+            font-weight: bold;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .instructions-list a:hover {
+            color: #2980b9;
+        }
+
+    .table-container {
+        width: 100%;
+        overflow-x: auto;
+        margin: 15px 0;
+    }
+
+    .particle-table {
+        width: 100%;
+        table-layout: fixed;
+        border-collapse: collapse;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        color: #263b50;
+    }
+
+    .particle-table th,
+    .particle-table td {
+        border: 1px solid #8293a5;
+        padding: 14px 10px;
+        overflow-wrap: break-word;
+    }
+
+    .particle-table th {
+        background-color: #dce6f1;
+        font-size: 17px;
+        font-weight: bold;
+    }
+
+    .particle-table td {
+        height: 40px;
+        font-size: 16px;
+    }
+
+    .particle-table .electron {
+        background-color: #fdecec;
+    }
+
+    .particle-table .proton {
+        background-color: #eaf3ff;
+    }
+
+    .particle-table .neutron {
+        background-color: #eaf7ea;
+    }
+
+    .particle-table td:first-child {
+        font-weight: bold;
+        text-align: left;
+        padding-left: 25px;
+    }
+
+    @media (max-width: 600px) {
+        .particle-table th,
+        .particle-table td {
+            padding: 6px 3px;
+            font-size: 11px;
+        }
+        .particle-table td:first-child {
+            padding-left: 6px;
+        }
+    }
+
+    </style>
+</head>
+<body>
+    <div class="container" style="margin-top:30px;">
+        <div class="main-container">
+
+            <div class="instructions-section" style="margin-bottom: 2%;">
+                <h3 class="instructions-title">📋 Instructions</h3>
+                <ol class="instructions-list">
+                  <li> Read the question and discuss your answer with the teacher</li>
+<li>After discussion, click on Show Answer and note it down on your notebook</li>
+                </ol>
+            </div>
+            
+            <h1 class="activity-title">Short Answer Questions</h1>
+            <!-- <div class="text-center">
+                <span class="subject-badge">MATTER & ATOMIC STRUCTURE</span>
+            </div> -->
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q1</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+                <p>
+                    If chlorine atom is available in the form of two isotopes:
+<br><img  src = './10.png' width = '20%' ><br>
+
+<b>Calculate the average atomic mass of the bromine atom.</b>
+
+
+                    </p>
+
+            
+
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer1', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer1" class="answer-content" style="display: none;">
+            <p> The average atomic mass of chlorine is calculated using the weighted average of its isotopes:
+
+<br><b>Average atomic mass =</b>
+<br>(35 x 75/100) + (37 x 25/100)
+<br>= (105/4) + (37/4)
+<br>= 142/4
+<br>= 35.5 u
+
+<br>So, the average atomic mass of chlorine is approximately 35.5 u.
+
+               
+            </div>
+        </div>
+    </div>
+</div>
+
+<br><h1 class="activity-title">Long Answer Questions</h1>
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q2</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+           <p>For each of the following atoms and ions, determine the number of protons, neutrons and electrons:
+
+<br><b>1. Oxygen ion (O<sup>2–</sup>):</b>
+<ul><li>Number of protons = ______</li>
+<li>Number of neutrons = _____</li>
+<li>Number of electrons = ______</li></ul>
+
+<b>2. Chlorine ion (Cl<sup>–</sup>):</b>
+<ul><li>Number of protons = ______</li>
+<li>Number of neutrons = _____</li>
+<li>Number of electrons = ______</li></ul>
+
+<b>3. Sodium ion (Na<sup>+</sup>):</b>
+<ul><li>Number of protons = ______</li>
+<li>Number of neutrons = _____</li>
+<li>Number of electrons = ______</li></ul>
+
+<b>4. Magnesium ion (Mg<sup>2+</sup>):</b>
+<ul><li>Number of protons = ______</li>
+<li>Number of neutrons = _____</li>
+<li>Number of electrons = ______</li></ul>
+
+<b>5. Aluminium ion (Al<sup>3+</sup>):</b>
+<ul><li>Number of protons = ______</li>
+<li>Number of neutrons = _____</li>
+<li>Number of electrons = ______</li>
+</ul>
+</p>
+        </div>
+       
+
+            <button class="answer-btn" onclick="toggleAnswer('answer2', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer2" class="answer-content" style="display: none;">
+
+ <b>1. Oxygen ion (O<sup>2–</sup>):</b>
+<ul><li>Number of protons = 8</li>
+<li>Number of neutrons =  8</li>
+<li>Number of electrons = 10</li></ul>
+
+<b>2. Chlorine ion (Cl<sup>–</sup>):</b>
+<ul><li>Number of protons = 17</li>
+<li>Number of neutrons = 18</li>
+<li>Number of electrons = 18</li></ul>
+
+<b>3. Sodium ion (Na<sup>+</sup>):</b>
+<ul><li>Number of protons = 11</li>
+<li>Number of neutrons = 12</li>
+<li>Number of electrons = 10</li></ul>
+
+<b>4. Magnesium ion (Mg<sup>2+</sup>):</b>
+<ul><li>Number of protons =  12</li>
+<li>Number of neutrons = 12</li>
+<li>Number of electrons = 10</li></ul>
+
+<b>5. Aluminium ion (Al<sup>3+</sup>):</b>
+<ul><li>Number of protons = 13</li>
+<li>Number of neutrons = 14</li>
+<li>Number of electrons = 10</li></ul>
+
+
+
+              
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+           
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(answerId, button) {
+            const answerDiv = document.getElementById(answerId);
+            
+            if (answerDiv.style.display === 'none') {
+                answerDiv.style.display = 'block';
+                button.innerHTML = '🙈 Hide Answer';
+                button.className = 'hide-btn';
+            } else {
+                answerDiv.style.display = 'none';
+                button.innerHTML = '🔍 Show Answer';
+                button.className = 'answer-btn';
+            }
+        }
+    </script>
+</body>
+</html>
